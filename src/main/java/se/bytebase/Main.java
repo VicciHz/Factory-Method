@@ -1,26 +1,27 @@
 package se.bytebase;
 
-import se.bytebase.creators.AirLogistics;
-import se.bytebase.creators.Logistics;
-import se.bytebase.creators.RoadLogistics;
-import se.bytebase.creators.SeaLogistics;
+import se.bytebase.transports.Airplane;
+import se.bytebase.transports.Ship;
+import se.bytebase.transports.Transport;
+import se.bytebase.transports.Truck;
 
+// Goal: Refactor to use the Factory Method pattern
 public class Main {
   public static void main(String[] args) {
-    // Klienten väljer Creator — inte konkret produkt
-    Logistics logistics;
-
-    String mode = "sea"; // Kan komma från config eller användarval
+    Transport transport;
+    String mode = "sea";
 
     if (mode.equals("road")) {
-      logistics = new RoadLogistics();
+      transport = new Truck();
     } else if (mode.equals("sea")) {
-      logistics = new SeaLogistics();
+      transport = new Ship();
     } else {
-      logistics = new AirLogistics();
+      transport = new Airplane();
     }
 
-    // Klientkoden behöver inte ändras när nya transporttyper läggs till
-    logistics.planDelivery("Stockholm", "Oslo");
+    String origin = "Stockholm";
+    String destination = "Oslo";
+    System.out.println("Planerar leverans...");
+    transport.deliver(origin, destination);
   }
 }
